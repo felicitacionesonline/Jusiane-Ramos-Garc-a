@@ -2,69 +2,56 @@
   const WHATSAPP_NUMBER = '59175396179';
   const EVENT_DATE = new Date('2026-12-19T20:00:00-04:00');
 
+  // =========================================================
+  // Portada de entrada y botón circular de música
+  // =========================================================
   const overlay = document.getElementById('envelope-overlay');
   const openBtn = document.getElementById('open-invitation-btn');
   const music = document.getElementById('bg-music');
   const musicToggle = document.getElementById('music-toggle');
+  const iconPlay = document.getElementById('icon-play');
+  const iconPause = document.getElementById('icon-pause');
+  const musicCaption = document.getElementById('music-caption');
 
   let isPlaying = false;
 
-  function fadeInAudio(audioEl, targetVolume = 0.65, durationMs = 1200) {
-    audioEl.volume = 0;
-    const steps = 24;
-    const stepTime = durationMs / steps;
-    const increment = targetVolume / steps;
-    let currentStep = 0;
-
-    const timer = setInterval(() => {
-      currentStep += 1;
-      audioEl.volume = Math.min(targetVolume, currentStep * increment);
-      if (currentStep >= steps) {
-        clearInterval(timer);
-      }
-    }, stepTime);
-  }
-
-  function updateMusicButton(playing) {
+  function setMusicState(playing) {
     isPlaying = playing;
-    musicToggle.classList.toggle('playing', playing);
-    musicToggle.querySelector('.music-label').textContent = playing ? 'Sonando' : 'Pausada';
-  }
-
-  function startMusic() {
-    if (!music) return;
-    musicToggle.classList.remove('hidden');
-    music
-      .play()
-      .then(() => {
-        fadeInAudio(music);
-        updateMusicButton(true);
-      })
-      .catch(() => {
-        updateMusicButton(false);
-      });
+    musicToggle?.classList.toggle('is-playing', playing);
+    iconPlay?.classList.toggle('hidden', playing);
+    iconPause?.classList.toggle('hidden', !playing);
+    if (musicCaption) {
+      musicCaption.textContent = playing ? 'Pausar canción' : 'Dale play a la canción';
+    }
   }
 
   openBtn?.addEventListener('click', () => {
-    overlay.classList.add('is-hidden');
-    startMusic();
+    overlay?.classList.add('is-hidden');
+    if (music) {
+      music.volume = 0.7;
+      music
+        .play()
+        .then(() => setMusicState(true))
+        .catch(() => setMusicState(false));
+    }
   });
 
   musicToggle?.addEventListener('click', () => {
     if (!music) return;
     if (isPlaying) {
       music.pause();
-      updateMusicButton(false);
+      setMusicState(false);
     } else {
+      music.volume = 0.7;
       music
         .play()
-        .then(() => updateMusicButton(true))
-        .catch(() => updateMusicButton(false));
+        .then(() => setMusicState(true))
+        .catch(() => setMusicState(false));
     }
   });
 
   // =========================================================
-  // Cuenta regresiva
+  // Cuenta regresiva ("Faltan")
   // =========================================================
   const cdDays = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
@@ -105,12 +92,29 @@
   setInterval(updateCountdown, 1000);
 
   // =========================================================
-  // Formulario de confirmación por WhatsApp
+  // Modal y confirmación por WhatsApp
   // =========================================================
+  const rsvpModal = document.getElementById('rsvp-modal');
+  const openRsvpBtn = document.getElementById('open-rsvp-btn');
+  const closeRsvpBtn = document.getElementById('close-rsvp-btn');
   const rsvpForm = document.getElementById('rsvp-form');
   const attendanceSelect = document.getElementById('attendance');
   const guestsCountGroup = document.getElementById('guests-count-group');
   const guestsCountSelect = document.getElementById('guests-count');
+
+  openRsvpBtn?.addEventListener('click', () => {
+    rsvpModal?.classList.remove('hidden');
+  });
+
+  closeRsvpBtn?.addEventListener('click', () => {
+    rsvpModal?.classList.add('hidden');
+  });
+
+  rsvpModal?.addEventListener('click', (event) => {
+    if (event.target === rsvpModal) {
+      rsvpModal.classList.add('hidden');
+    }
+  });
 
   attendanceSelect?.addEventListener('change', () => {
     const attending = attendanceSelect.value === 'sí';
@@ -143,10 +147,11 @@
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener,noreferrer');
+    rsvpModal?.classList.add('hidden');
   });
 
   // =========================================================
-  // Animación al hacer scroll
+  // Animación de aparición al hacer scroll
   // =========================================================
   const revealElements = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -159,7 +164,7 @@
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.12 }
     );
     revealElements.forEach((el) => observer.observe(el));
   } else {
@@ -167,47 +172,50 @@
   }
 
   // =========================================================
-  // Partículas doradas sutiles
+  // Destellos festivos dorados y pistacho
   // =========================================================
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canvas = document.getElementById('gold-particles');
+  const sparkleCanvas = document.getElementById('party-sparkles');
 
-  if (canvas && !prefersReducedMotion) {
-    const ctx = canvas.getContext('2d');
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+  if (sparkleCanvas && !prefersReducedMotion) {
+    const ctx = sparkleCanvas.getContext('2d');
+    let w = (sparkleCanvas.width = window.innerWidth);
+    let h = (sparkleCanvas.height = window.innerHeight);
 
-    const particles = Array.from({ length: 28 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 1 + Math.random() * 2.2,
-      vy: 0.18 + Math.random() * 0.35,
-      vx: (Math.random() - 0.5) * 0.2,
-      alpha: 0.2 + Math.random() * 0.45
+    const sparkles = Array.from({ length: 34 }, (_, i) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1.4 + Math.random() * 2.8,
+      vy: 0.25 + Math.random() * 0.45,
+      vx: (Math.random() - 0.5) * 0.3,
+      alpha: 0.35 + Math.random() * 0.45,
+      isGold: i % 3 !== 0
     }));
 
     window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      w = sparkleCanvas.width = window.innerWidth;
+      h = sparkleCanvas.height = window.innerHeight;
     });
 
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      for (const p of particles) {
-        p.y -= p.vy;
-        p.x += p.vx;
-        if (p.y < -10) {
-          p.y = height + 10;
-          p.x = Math.random() * width;
+    function animateSparkles() {
+      ctx.clearRect(0, 0, w, h);
+      for (const s of sparkles) {
+        s.y -= s.vy;
+        s.x += s.vx;
+        if (s.y < -10) {
+          s.y = h + 10;
+          s.x = Math.random() * w;
         }
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(200, 162, 78, ${p.alpha})`;
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.isGold
+          ? `rgba(216, 172, 62, ${s.alpha})`
+          : `rgba(142, 200, 79, ${s.alpha * 0.8})`;
         ctx.fill();
       }
-      requestAnimationFrame(animate);
+      requestAnimationFrame(animateSparkles);
     }
 
-    animate();
+    animateSparkles();
   }
 })();

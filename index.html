@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -39,255 +39,439 @@
     <source src="yelow.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- Botón flotante de música -->
-  <button
-    id="music-toggle"
-    class="music-btn hidden"
-    type="button"
-    aria-label="Reproducir o pausar música"
-    title="Música de fondo"
-  >
-    <span class="music-bars" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
-    </span>
-    <span class="music-label">Música</span>
-  </button>
-
-  <!-- Pantalla de bienvenida / Sobre -->
-  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Abrir invitación">
+  <!-- Portada de entrada ("Abrir Invitación") -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Portada de la invitación">
     <div class="envelope-card">
-      <div class="corner-ornament top-left" aria-hidden="true"></div>
-      <div class="corner-ornament top-right" aria-hidden="true"></div>
-      <div class="corner-ornament bottom-left" aria-hidden="true"></div>
-      <div class="corner-ornament bottom-right" aria-hidden="true"></div>
+      <div class="env-corner env-tl" aria-hidden="true"></div>
+      <div class="env-corner env-tr" aria-hidden="true"></div>
+      <div class="env-corner env-bl" aria-hidden="true"></div>
+      <div class="env-corner env-br" aria-hidden="true"></div>
 
-      <p class="envelope-eyebrow">Promoción de Colegio</p>
-      <div class="monogram-seal" aria-hidden="true">
+      <p class="env-eyebrow">MI GRADUACIÓN</p>
+      <div class="wax-seal env-seal" aria-hidden="true">
         <span>J</span>
       </div>
-      <h1 class="envelope-title">Jusiane Ramos García</h1>
-      <p class="envelope-subtitle">Tiene el honor de invitarte a celebrar su graduación</p>
+      <h2 class="env-name">Jusiane</h2>
+      <p class="env-lastname">RAMOS GARCÍA</p>
+      <p class="env-date">19 DE DICIEMBRE · 20:00 HRS</p>
 
-      <button id="open-invitation-btn" class="btn-gold-primary" type="button">
-        <span>Abrir Invitación</span>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+      <button id="open-invitation-btn" type="button" class="btn-pistachio-pill btn-open-cover">
+        <span>ABRIR INVITACIÓN</span>
       </button>
-      <p class="envelope-hint">Toca para abrir y escuchar la música</p>
+      <p class="env-hint">Toca para abrir y escuchar la música</p>
     </div>
   </div>
 
-  <!-- Partículas doradas sutiles -->
-  <canvas id="gold-particles" class="particles-canvas" aria-hidden="true"></canvas>
+  <div class="page-wrapper">
+    <canvas id="party-sparkles" class="party-sparkles" aria-hidden="true"></canvas>
+    <!-- Definición compartida de flores naturales (verde pistacho, blanco y dorado) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <radialGradient id="petalWhite" cx="45%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="65%" stop-color="#f6faef" />
+          <stop offset="100%" stop-color="#dbe9c4" />
+        </radialGradient>
+        <radialGradient id="petalPistachio" cx="40%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#f2f9e6" />
+          <stop offset="55%" stop-color="#cbe2a6" />
+          <stop offset="100%" stop-color="#98bc66" />
+        </radialGradient>
+        <radialGradient id="flowerCenter" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#fbe99f" />
+          <stop offset="65%" stop-color="#d8ac3e" />
+          <stop offset="100%" stop-color="#9c751c" />
+        </radialGradient>
+        <linearGradient id="leafLight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#bfe08c" />
+          <stop offset="100%" stop-color="#7eb046" />
+        </linearGradient>
+        <linearGradient id="leafDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#95c25d" />
+          <stop offset="100%" stop-color="#5d8b2d" />
+        </linearGradient>
 
-  <!-- Contenido principal de la invitación -->
-  <main id="invitation-main" class="invitation-main">
-    <!-- Hero / Portada -->
-    <section class="hero-section">
-      <div class="hero-inner container">
-        <div class="botanical-top" aria-hidden="true">
-          <svg viewBox="0 0 220 48" width="220" height="48" fill="none">
-            <path d="M110 24 C85 24, 65 10, 35 14 C60 22, 82 32, 110 24 Z" fill="currentColor" opacity="0.28"/>
-            <path d="M110 24 C135 24, 155 10, 185 14 C160 22, 138 32, 110 24 Z" fill="currentColor" opacity="0.28"/>
-            <path d="M15 24 H95 M125 24 H205" stroke="#C8A24E" stroke-width="1" stroke-linecap="round"/>
-            <circle cx="110" cy="24" r="4" fill="#C8A24E"/>
-            <circle cx="110" cy="24" r="8" stroke="#C8A24E" stroke-width="0.9" opacity="0.6"/>
+        <!-- Flor natural de 6 pétalos orgánicos -->
+        <g id="natural-flower-white">
+          <path d="M0,-4 C-12,-24 -8,-42 0,-44 C8,-42 12,-24 0,-4 Z" fill="url(#petalWhite)" stroke="#cfe0b3" stroke-width="0.7"/>
+          <path d="M0,-4 C-12,-24 -8,-42 0,-44 C8,-42 12,-24 0,-4 Z" transform="rotate(60)" fill="url(#petalWhite)" stroke="#cfe0b3" stroke-width="0.7"/>
+          <path d="M0,-4 C-12,-24 -8,-42 0,-44 C8,-42 12,-24 0,-4 Z" transform="rotate(120)" fill="url(#petalWhite)" stroke="#cfe0b3" stroke-width="0.7"/>
+          <path d="M0,-4 C-12,-24 -8,-42 0,-44 C8,-42 12,-24 0,-4 Z" transform="rotate(180)" fill="url(#petalWhite)" stroke="#cfe0b3" stroke-width="0.7"/>
+          <path d="M0,-4 C-12,-24 -8,-42 0,-44 C8,-42 12,-24 0,-4 Z" transform="rotate(240)" fill="url(#petalWhite)" stroke="#cfe0b3" stroke-width="0.7"/>
+          <path d="M0,-4 C-12,-24 -8,-42 0,-44 C8,-42 12,-24 0,-4 Z" transform="rotate(300)" fill="url(#petalWhite)" stroke="#cfe0b3" stroke-width="0.7"/>
+          <!-- Pétalos internos más pequeños -->
+          <path d="M0,-2 C-8,-16 -5,-26 0,-28 C5,-26 8,-16 0,-2 Z" transform="rotate(30)" fill="url(#petalPistachio)" opacity="0.75"/>
+          <path d="M0,-2 C-8,-16 -5,-26 0,-28 C5,-26 8,-16 0,-2 Z" transform="rotate(150)" fill="url(#petalPistachio)" opacity="0.75"/>
+          <path d="M0,-2 C-8,-16 -5,-26 0,-28 C5,-26 8,-16 0,-2 Z" transform="rotate(270)" fill="url(#petalPistachio)" opacity="0.75"/>
+          <!-- Estambres y centro dorado -->
+          <g stroke="#d8ac3e" stroke-width="1" stroke-linecap="round">
+            <line x1="0" y1="0" x2="0" y2="-13"/><line x1="0" y1="0" x2="11" y2="-6"/>
+            <line x1="0" y1="0" x2="11" y2="6"/><line x1="0" y1="0" x2="0" y2="13"/>
+            <line x1="0" y1="0" x2="-11" y2="6"/><line x1="0" y1="0" x2="-11" y2="-6"/>
+          </g>
+          <circle cx="0" cy="0" r="7.5" fill="url(#flowerCenter)"/>
+        </g>
+
+        <!-- Flor natural en verde pistacho suave -->
+        <g id="natural-flower-pistachio">
+          <path d="M0,-3 C-11,-21 -7,-37 0,-39 C7,-37 11,-21 0,-3 Z" fill="url(#petalPistachio)" stroke="#a8cc78" stroke-width="0.7"/>
+          <path d="M0,-3 C-11,-21 -7,-37 0,-39 C7,-37 11,-21 0,-3 Z" transform="rotate(72)" fill="url(#petalPistachio)" stroke="#a8cc78" stroke-width="0.7"/>
+          <path d="M0,-3 C-11,-21 -7,-37 0,-39 C7,-37 11,-21 0,-3 Z" transform="rotate(144)" fill="url(#petalPistachio)" stroke="#a8cc78" stroke-width="0.7"/>
+          <path d="M0,-3 C-11,-21 -7,-37 0,-39 C7,-37 11,-21 0,-3 Z" transform="rotate(216)" fill="url(#petalPistachio)" stroke="#a8cc78" stroke-width="0.7"/>
+          <path d="M0,-3 C-11,-21 -7,-37 0,-39 C7,-37 11,-21 0,-3 Z" transform="rotate(288)" fill="url(#petalPistachio)" stroke="#a8cc78" stroke-width="0.7"/>
+          <circle cx="0" cy="0" r="7" fill="url(#flowerCenter)"/>
+        </g>
+
+        <!-- Hoja natural con nervadura -->
+        <g id="natural-leaf">
+          <path d="M0,0 C14,-14 34,-12 46,0 C34,12 14,14 0,0 Z" fill="url(#leafLight)"/>
+          <path d="M2,0 Q22,-1 42,0" stroke="#5d8b2d" stroke-width="0.9" fill="none" opacity="0.65"/>
+        </g>
+
+        <!-- Ramo completo de esquina -->
+        <g id="floral-bouquet" fill="none">
+          <!-- Tallos orgánicos -->
+          <path d="M12 205 C36 145, 78 92, 165 26" stroke="#6f9c3d" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M24 172 C75 148, 128 112, 205 56" stroke="#c8a24e" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M8 140 C26 95, 58 55, 118 14" stroke="#80ad4d" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- Hojas de fondo -->
+          <use href="#natural-leaf" transform="translate(22,168) rotate(-70) scale(1.1)"/>
+          <use href="#natural-leaf" transform="translate(46,128) rotate(-42) scale(1.25)"/>
+          <use href="#natural-leaf" transform="translate(96,68) rotate(-25) scale(1.15)"/>
+          <use href="#natural-leaf" transform="translate(148,40) rotate(-10) scale(0.95)"/>
+          <use href="#natural-leaf" transform="translate(64,142) rotate(12) scale(1.05)"/>
+          <use href="#natural-leaf" transform="translate(122,92) rotate(24) scale(1.1)"/>
+          <use href="#natural-leaf" transform="translate(168,68) rotate(36) scale(0.9)"/>
+          <use href="#natural-leaf" transform="translate(14,110) rotate(-82) scale(0.95)"/>
+
+          <!-- Ramitas con hojitas pequeñas y capullos -->
+          <ellipse cx="195" cy="48" rx="9" ry="4.5" transform="rotate(-15 195 48)" fill="url(#leafDeep)"/>
+          <ellipse cx="32" cy="196" rx="8" ry="4" transform="rotate(-75 32 196)" fill="url(#leafDeep)"/>
+          <circle cx="186" cy="24" r="5" fill="url(#petalWhite)" stroke="#c8a24e" stroke-width="0.8"/>
+          <circle cx="206" cy="42" r="4" fill="url(#petalPistachio)" stroke="#c8a24e" stroke-width="0.7"/>
+          <circle cx="20" cy="186" r="4.5" fill="url(#petalWhite)" stroke="#c8a24e" stroke-width="0.8"/>
+
+          <!-- Flores principales -->
+          <use href="#natural-flower-white" transform="translate(74,74) scale(0.92)"/>
+          <use href="#natural-flower-pistachio" transform="translate(138,44) scale(0.84)"/>
+          <use href="#natural-flower-pistachio" transform="translate(38,136) scale(0.78)"/>
+          <use href="#natural-flower-white" transform="translate(108,108) scale(0.58)"/>
+          <use href="#natural-flower-white" transform="translate(174,64) scale(0.5)"/>
+        </g>
+
+        <!-- Ramo lateral para bordes medio-izquierdo y medio-derecho -->
+        <g id="floral-side" fill="none">
+          <path d="M4 160 C26 115, 32 72, 12 16" stroke="#6f9c3d" stroke-width="2.2" stroke-linecap="round"/>
+          <use href="#natural-leaf" transform="translate(12,132) rotate(-35) scale(0.95)"/>
+          <use href="#natural-leaf" transform="translate(16,86) rotate(12) scale(1.05)"/>
+          <use href="#natural-leaf" transform="translate(14,44) rotate(-25) scale(0.9)"/>
+          <use href="#natural-flower-pistachio" transform="translate(24,108) scale(0.72)"/>
+          <use href="#natural-flower-white" transform="translate(28,64) scale(0.78)"/>
+          <circle cx="22" cy="26" r="4" fill="url(#flowerCenter)"/>
+          <circle cx="38" cy="138" r="3.5" fill="url(#petalWhite)" stroke="#c8a24e" stroke-width="0.7"/>
+        </g>
+      </defs>
+    </svg>
+
+    <svg class="floral-corner floral-tl" viewBox="0 0 230 230" aria-hidden="true"><use href="#floral-bouquet"/></svg>
+    <svg class="floral-corner floral-tr" viewBox="0 0 230 230" aria-hidden="true"><use href="#floral-bouquet"/></svg>
+    <svg class="floral-corner floral-bl" viewBox="0 0 230 230" aria-hidden="true"><use href="#floral-bouquet"/></svg>
+    <svg class="floral-corner floral-br" viewBox="0 0 230 230" aria-hidden="true"><use href="#floral-bouquet"/></svg>
+    <svg class="floral-side floral-ml" viewBox="0 0 80 180" aria-hidden="true"><use href="#floral-side"/></svg>
+    <svg class="floral-side floral-mr" viewBox="0 0 80 180" aria-hidden="true"><use href="#floral-side"/></svg>
+
+    <!-- Contenedor central estilo tarjeta móvil -->
+    <main class="invitation-sheet">
+      <!-- 1. Título superior -->
+      <header class="top-header reveal is-visible">
+        <div class="title-rule">
+          <span class="rule-line"></span>
+          <h1 class="main-kicker">MI GRADUACIÓN</h1>
+          <span class="rule-line"></span>
+        </div>
+
+        <!-- 2. Botón circular de música ("Dale play a la canción") -->
+        <div class="music-medallion-wrap">
+          <button
+            id="music-toggle"
+            class="music-medallion"
+            type="button"
+            aria-label="Reproducir o pausar canción"
+          >
+            <span class="medallion-inner">
+              <svg id="icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+              </svg>
+              <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <rect x="6.5" y="5" width="4" height="14" rx="1" />
+                <rect x="13.5" y="5" width="4" height="14" rx="1" />
+              </svg>
+            </span>
+          </button>
+          <p id="music-caption" class="music-caption">Dale play a la canción</p>
+        </div>
+
+        <!-- 3. Birrete grande central en verde pistacho y dorado -->
+        <div class="hero-cap reveal is-visible" aria-hidden="true">
+          <svg viewBox="0 0 340 210" width="290" height="180" fill="none">
+            <defs>
+              <linearGradient id="birreteTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c3d99f" />
+                <stop offset="50%" stop-color="#96b569" />
+                <stop offset="100%" stop-color="#76964a" />
+              </linearGradient>
+              <linearGradient id="birreteBase" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#698740" />
+                <stop offset="50%" stop-color="#a2c074" />
+                <stop offset="100%" stop-color="#627f3b" />
+              </linearGradient>
+              <linearGradient id="birreteGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3df98" />
+                <stop offset="50%" stop-color="#c8a24e" />
+                <stop offset="100%" stop-color="#e9cf7c" />
+              </linearGradient>
+              <filter id="birreteShadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#4e662d" flood-opacity="0.22" />
+              </filter>
+            </defs>
+
+            <!-- Copa -->
+            <path
+              d="M92 104 L92 158 C92 175, 248 175, 248 158 L248 104 Z"
+              fill="url(#birreteBase)"
+              stroke="url(#birreteGold)"
+              stroke-width="2.5"
+              filter="url(#birreteShadow)"
+            />
+            <!-- Tabla superior -->
+            <polygon
+              points="170,18 320,82 170,146 20,82"
+              fill="url(#birreteTop)"
+              stroke="url(#birreteGold)"
+              stroke-width="3.5"
+              stroke-linejoin="round"
+              filter="url(#birreteShadow)"
+            />
+            <!-- Borla dorada -->
+            <circle cx="170" cy="82" r="6.5" fill="url(#birreteGold)" />
+            <path
+              d="M170 82 L272 98 L272 158"
+              stroke="url(#birreteGold)"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="272" cy="158" r="5" fill="url(#birreteGold)" />
+            <path d="M272 161 L262 194 L282 194 Z" fill="url(#birreteGold)" />
           </svg>
         </div>
 
-        <p class="eyebrow">Graduación de Colegio</p>
-        <p class="script-accent">¡Lo logré!</p>
-        <h1 class="graduate-name">Jusiane Ramos García</h1>
+        <!-- 4. Nombre de la graduada -->
+        <h2 class="grad-first-name">Jusiane</h2>
+        <p class="grad-last-name">RAMOS GARCÍA</p>
+        <span class="promo-pill">✨ Promoción 2026 ✨</span>
+      </header>
 
-        <p class="hero-quote">
-          “Con gratitud por cada paso dado y emoción por todo lo que está por venir,
-          quiero compartir contigo una noche inolvidable.”
-        </p>
+      <!-- 5. Fotografía de Jusiane -->
+      <section class="photo-section reveal">
+        <div class="photo-card">
+          <img
+            src="Jusiane%20Ramos%20garcia.jpeg"
+            alt="Fotografía de graduación de Jusiane Ramos García"
+            class="graduate-photo"
+          />
+        </div>
+      </section>
 
-        <!-- Marco de la fotografía -->
-        <figure class="photo-frame-wrapper reveal">
-          <div class="photo-frame">
-            <img
-              src="Jusiane%20Ramos%20garcia.jpeg"
-              alt="Fotografía de graduación de Jusiane Ramos García"
-              class="graduate-photo"
-              loading="eager"
-            />
+      <!-- 6. Tarjeta de mensaje con sello dorado -->
+      <section class="message-section reveal">
+        <div class="message-card">
+          <p>
+            Hoy celebro con alegría la culminación de una hermosa etapa de mi vida,
+            llena de aprendizajes, esfuerzo y sueños cumplidos.
+          </p>
+          <p>
+            Será un honor contar con tu presencia y compartir juntos la emoción
+            de este momento tan especial.
+          </p>
+
+          <!-- Sello de cera dorado -->
+          <div class="wax-seal seal-bottom" aria-hidden="true">
+            <span>J</span>
           </div>
-          <figcaption class="photo-badge">
-            <span>Promoción 2026</span>
-          </figcaption>
-        </figure>
+        </div>
+      </section>
+
+      <!-- Separador con birretes -->
+      <div class="caps-divider reveal" aria-hidden="true">
+        <span class="divider-line"></span>
+        <svg viewBox="0 0 180 34" width="160" height="30" fill="none">
+          <g stroke="#9eb973" stroke-width="1.4" stroke-linejoin="round">
+            <polygon points="30,6 54,15 30,24 6,15" />
+            <path d="M16 19v8c0 3 28 3 28 0v-8" />
+            <polygon points="90,4 116,14 90,24 64,14" stroke="#c8a24e" />
+            <path d="M75 18v9c0 3 30 3 30 0v-9" stroke="#c8a24e" />
+            <polygon points="150,6 174,15 150,24 126,15" />
+            <path d="M136 19v8c0 3 28 3 28 0v-8" />
+          </g>
+        </svg>
+        <span class="divider-line"></span>
       </div>
-    </section>
 
-    <!-- Cuenta regresiva -->
-    <section class="countdown-section reveal">
-      <div class="container">
-        <p class="section-kicker">Falta muy poco</p>
-        <h2 class="section-title">Cuenta Regresiva</h2>
-
-        <div class="countdown-grid" id="countdown" aria-live="polite">
-          <div class="countdown-card">
-            <span class="count-number" id="cd-days">00</span>
-            <span class="count-label">Días</span>
+      <!-- 7. Cuenta regresiva ("Faltan") -->
+      <section class="countdown-section reveal">
+        <h3 class="script-heading">Faltan</h3>
+        <div class="countdown-grid" aria-live="polite">
+          <div class="cd-box">
+            <span class="cd-num" id="cd-days">00</span>
+            <span class="cd-lbl">DÍAS</span>
           </div>
-          <div class="countdown-card">
-            <span class="count-number" id="cd-hours">00</span>
-            <span class="count-label">Horas</span>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-lbl">HORAS</span>
           </div>
-          <div class="countdown-card">
-            <span class="count-number" id="cd-minutes">00</span>
-            <span class="count-label">Minutos</span>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-minutes">00</span>
+            <span class="cd-lbl">MINUTOS</span>
           </div>
-          <div class="countdown-card">
-            <span class="count-number" id="cd-seconds">00</span>
-            <span class="count-label">Segundos</span>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-seconds">00</span>
+            <span class="cd-lbl">SEGUNDOS</span>
           </div>
         </div>
         <p id="countdown-status" class="countdown-status"></p>
-      </div>
-    </section>
+      </section>
 
-    <!-- Detalles del evento -->
-    <section class="details-section reveal">
-      <div class="container">
-        <p class="section-kicker">Reserva la fecha</p>
-        <h2 class="section-title">Detalles de la Celebración</h2>
-
-        <div class="details-grid">
-          <!-- Fecha -->
-          <article class="detail-card">
-            <div class="detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="3" y="4" width="18" height="18" rx="3" />
-                <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" />
-              </svg>
-            </div>
-            <h3>Fecha</h3>
-            <p class="detail-highlight">Sábado, 19 de Diciembre</p>
-            <p class="detail-sub">2026</p>
-          </article>
-
-          <!-- Hora -->
-          <article class="detail-card">
-            <div class="detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-            <h3>Hora</h3>
-            <p class="detail-highlight">20:00 hrs</p>
-            <p class="detail-sub">8:00 de la noche</p>
-          </article>
-
-          <!-- Ubicación -->
-          <article class="detail-card detail-card-wide">
-            <div class="detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
-                <circle cx="12" cy="9.5" r="2.5" />
-              </svg>
-            </div>
-            <h3>Ubicación</h3>
-            <p class="detail-highlight">Lugar de la Recepción</p>
-            <p class="detail-sub">Haz clic para ver la ruta exacta en Google Maps</p>
-            <a
-              href="https://maps.app.goo.gl/X68pip51d2XdukY67"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-outline-gold"
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>Ver Ubicación en Google Maps</span>
-            </a>
-          </article>
+      <!-- 8. "SEPARA esta FECHA" + tarjeta inclinada 19 / 12 / 26 -->
+      <section class="save-date-section reveal">
+        <div class="save-date-text">
+          <span class="sd-bold">SEPARA</span>
+          <span class="sd-script">esta</span>
+          <span class="sd-bold">FECHA</span>
         </div>
-      </div>
-    </section>
 
-    <!-- Confirmación por WhatsApp -->
-    <section class="rsvp-section reveal" id="confirmar">
-      <div class="container">
-        <div class="rsvp-card">
-          <div class="corner-ornament top-left" aria-hidden="true"></div>
-          <div class="corner-ornament top-right" aria-hidden="true"></div>
-          <div class="corner-ornament bottom-left" aria-hidden="true"></div>
-          <div class="corner-ornament bottom-right" aria-hidden="true"></div>
-
-          <p class="section-kicker">Tu presencia es mi mejor regalo</p>
-          <h2 class="section-title">Confirmar Asistencia</h2>
-          <p class="rsvp-intro">
-            Por favor confirma tu asistencia enviando un mensaje por WhatsApp.
-          </p>
-
-          <form id="rsvp-form" class="rsvp-form">
-            <div class="form-group">
-              <label for="guest-name">Tu nombre o familia</label>
-              <input
-                type="text"
-                id="guest-name"
-                name="guestName"
-                placeholder="Ej. María Pérez"
-                required
-              />
+        <div class="date-ticket-wrap">
+          <div class="date-ticket">
+            <div class="date-ticket-inner">
+              <span>19</span>
+              <span>12</span>
+              <span>26</span>
             </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="attendance">¿Podrás acompañarme?</label>
-                <select id="attendance" name="attendance">
-                  <option value="sí">¡Sí, ahí estaré!</option>
-                  <option value="no">No podré asistir</option>
-                </select>
-              </div>
-
-              <div class="form-group" id="guests-count-group">
-                <label for="guests-count">Cantidad de personas</label>
-                <select id="guests-count" name="guestsCount">
-                  <option value="1">1 persona</option>
-                  <option value="2">2 personas</option>
-                  <option value="3">3 personas</option>
-                  <option value="4">4 personas</option>
-                  <option value="5+">5 o más</option>
-                </select>
-              </div>
+            <div class="wax-seal seal-ticket" aria-hidden="true">
+              <span>★</span>
             </div>
-
-            <div class="form-group">
-              <label for="guest-message">Mensaje para Jusiane (opcional)</label>
-              <textarea
-                id="guest-message"
-                name="guestMessage"
-                rows="2"
-                placeholder="Escribe unas palabras de felicitación..."
-              ></textarea>
-            </div>
-
-            <button type="submit" class="btn-whatsapp">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path d="M12.03 2a9.95 9.95 0 0 0-8.6 14.95L2 22l5.2-1.36A9.96 9.96 0 1 0 12.03 2zm5.8 14.12c-.24.68-1.4 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.95-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.25.59.84 2.04.91 2.19.07.15.12.33.02.52-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
-              </svg>
-              <span>Confirmar por WhatsApp</span>
-            </button>
-          </form>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Pie de página -->
-    <footer class="invitation-footer">
-      <div class="container">
-        <p class="footer-script">¡Te espero para celebrar juntos!</p>
-        <p class="footer-name">Jusiane Ramos García · 19 de Diciembre · 20:00 hrs</p>
-      </div>
-    </footer>
-  </main>
+      <!-- 9. Sección "Celebración" con ticket de Hora y Ubicación -->
+      <section class="celebration-section reveal">
+        <h3 class="script-heading">Celebración</h3>
+
+        <div class="ticket-card">
+          <div class="ticket-info">
+            <div class="ticket-block">
+              <span class="ticket-label">Hora:</span>
+              <span class="ticket-value">20:00 hrs</span>
+            </div>
+
+            <div class="ticket-block">
+              <span class="ticket-label">Lugar:</span>
+              <a
+                href="https://maps.app.goo.gl/X68pip51d2XdukY67"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-pistachio-pill"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                </svg>
+                <span>VER UBICACIÓN</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Ilustración lineal de graduada celebrando -->
+          <div class="ticket-art" aria-hidden="true">
+            <svg viewBox="0 0 120 140" width="104" height="122" fill="none">
+              <g stroke="#7b9950" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Birrete lanzado arriba -->
+                <polygon points="84,12 106,21 84,30 62,21" stroke="#c8a24e" />
+                <path d="M72 25v6c0 3 24 3 24 0v-6" stroke="#c8a24e" />
+                <!-- Silueta graduada -->
+                <circle cx="54" cy="46" r="11" />
+                <path d="M40 58c6-4 22-4 28 0l8 46H32l8-46z" />
+                <path d="M42 62L24 44M66 62l18-20" />
+                <!-- Estrellitas doradas -->
+                <path d="M22 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" stroke="#c8a24e" />
+                <circle cx="102" cy="52" r="2" fill="#c8a24e" stroke="none" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Sección "Asistencia" con botón CONFIRMAR AQUÍ (sin número visible) -->
+      <section class="attendance-section reveal">
+        <h3 class="script-heading">Asistencia</h3>
+        <p class="attendance-text">
+          Agradecemos confirmar tu asistencia para compartir juntos esta noche inolvidable.
+        </p>
+
+        <button id="open-rsvp-btn" type="button" class="btn-pistachio-pill btn-confirm-lg">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12.03 2a9.95 9.95 0 0 0-8.6 14.95L2 22l5.2-1.36A9.96 9.96 0 1 0 12.03 2zm5.8 14.12c-.24.68-1.4 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.95-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.25.59.84 2.04.91 2.19.07.15.12.33.02.52-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>CONFIRMAR AQUÍ</span>
+        </button>
+      </section>
+
+      <footer class="sheet-footer">
+        <p>Jusiane Ramos García · Promoción 2026</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal ligero para confirmar asistencia por WhatsApp -->
+  <div id="rsvp-modal" class="rsvp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="rsvp-modal-card">
+      <button id="close-rsvp-btn" class="modal-close" type="button" aria-label="Cerrar">&times;</button>
+      <h4 id="modal-title" class="script-heading modal-heading">Confirmar Asistencia</h4>
+      <form id="rsvp-form" class="rsvp-form">
+        <div class="form-group">
+          <label for="guest-name">Tu nombre o familia</label>
+          <input type="text" id="guest-name" placeholder="Ej. María Pérez" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="attendance">¿Podrás asistir?</label>
+            <select id="attendance">
+              <option value="sí">¡Sí, ahí estaré!</option>
+              <option value="no">No podré asistir</option>
+            </select>
+          </div>
+          <div class="form-group" id="guests-count-group">
+            <label for="guests-count">Personas</label>
+            <select id="guests-count">
+              <option value="1">1 persona</option>
+              <option value="2">2 personas</option>
+              <option value="3">3 personas</option>
+              <option value="4">4 personas</option>
+              <option value="5+">5 o más</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="guest-message">Mensaje (opcional)</label>
+          <textarea id="guest-message" rows="2" placeholder="¡Felicidades Jusiane!"></textarea>
+        </div>
+        <button type="submit" class="btn-pistachio-pill btn-confirm-lg">
+          <span>Enviar por WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
