@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graduación · Jusiane Ramos García</title>
+  <meta name="description" content="Te invito a celebrar mi graduación de colegio. Sábado 19 de diciembre, 20:00 hrs." />
+  <meta property="og:title" content="Mi Graduación · Jusiane Ramos García" />
+  <meta property="og:description" content="Sábado 19 de diciembre · 20:00 hrs. ¡Acompáñame en esta noche especial!" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Audio de fondo -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="yelow.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Botón flotante de música -->
+  <button
+    id="music-toggle"
+    class="music-btn hidden"
+    type="button"
+    aria-label="Reproducir o pausar música"
+    title="Música de fondo"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span class="music-label">Música</span>
+  </button>
+
+  <!-- Pantalla de bienvenida / Sobre -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Abrir invitación">
+    <div class="envelope-card">
+      <div class="corner-ornament top-left" aria-hidden="true"></div>
+      <div class="corner-ornament top-right" aria-hidden="true"></div>
+      <div class="corner-ornament bottom-left" aria-hidden="true"></div>
+      <div class="corner-ornament bottom-right" aria-hidden="true"></div>
+
+      <p class="envelope-eyebrow">Promoción de Colegio</p>
+      <div class="monogram-seal" aria-hidden="true">
+        <span>J</span>
+      </div>
+      <h1 class="envelope-title">Jusiane Ramos García</h1>
+      <p class="envelope-subtitle">Tiene el honor de invitarte a celebrar su graduación</p>
+
+      <button id="open-invitation-btn" class="btn-gold-primary" type="button">
+        <span>Abrir Invitación</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <p class="envelope-hint">Toca para abrir y escuchar la música</p>
+    </div>
+  </div>
+
+  <!-- Partículas doradas sutiles -->
+  <canvas id="gold-particles" class="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Contenido principal de la invitación -->
+  <main id="invitation-main" class="invitation-main">
+    <!-- Hero / Portada -->
+    <section class="hero-section">
+      <div class="hero-inner container">
+        <div class="botanical-top" aria-hidden="true">
+          <svg viewBox="0 0 220 48" width="220" height="48" fill="none">
+            <path d="M110 24 C85 24, 65 10, 35 14 C60 22, 82 32, 110 24 Z" fill="currentColor" opacity="0.28"/>
+            <path d="M110 24 C135 24, 155 10, 185 14 C160 22, 138 32, 110 24 Z" fill="currentColor" opacity="0.28"/>
+            <path d="M15 24 H95 M125 24 H205" stroke="#C8A24E" stroke-width="1" stroke-linecap="round"/>
+            <circle cx="110" cy="24" r="4" fill="#C8A24E"/>
+            <circle cx="110" cy="24" r="8" stroke="#C8A24E" stroke-width="0.9" opacity="0.6"/>
+          </svg>
+        </div>
+
+        <p class="eyebrow">Graduación de Colegio</p>
+        <p class="script-accent">¡Lo logré!</p>
+        <h1 class="graduate-name">Jusiane Ramos García</h1>
+
+        <p class="hero-quote">
+          “Con gratitud por cada paso dado y emoción por todo lo que está por venir,
+          quiero compartir contigo una noche inolvidable.”
+        </p>
+
+        <!-- Marco de la fotografía -->
+        <figure class="photo-frame-wrapper reveal">
+          <div class="photo-frame">
+            <img
+              src="Jusiane%20Ramos%20garcia.jpeg"
+              alt="Fotografía de graduación de Jusiane Ramos García"
+              class="graduate-photo"
+              loading="eager"
+            />
+          </div>
+          <figcaption class="photo-badge">
+            <span>Promoción 2026</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Cuenta regresiva -->
+    <section class="countdown-section reveal">
+      <div class="container">
+        <p class="section-kicker">Falta muy poco</p>
+        <h2 class="section-title">Cuenta Regresiva</h2>
+
+        <div class="countdown-grid" id="countdown" aria-live="polite">
+          <div class="countdown-card">
+            <span class="count-number" id="cd-days">00</span>
+            <span class="count-label">Días</span>
+          </div>
+          <div class="countdown-card">
+            <span class="count-number" id="cd-hours">00</span>
+            <span class="count-label">Horas</span>
+          </div>
+          <div class="countdown-card">
+            <span class="count-number" id="cd-minutes">00</span>
+            <span class="count-label">Minutos</span>
+          </div>
+          <div class="countdown-card">
+            <span class="count-number" id="cd-seconds">00</span>
+            <span class="count-label">Segundos</span>
+          </div>
+        </div>
+        <p id="countdown-status" class="countdown-status"></p>
+      </div>
+    </section>
+
+    <!-- Detalles del evento -->
+    <section class="details-section reveal">
+      <div class="container">
+        <p class="section-kicker">Reserva la fecha</p>
+        <h2 class="section-title">Detalles de la Celebración</h2>
+
+        <div class="details-grid">
+          <!-- Fecha -->
+          <article class="detail-card">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Fecha</h3>
+            <p class="detail-highlight">Sábado, 19 de Diciembre</p>
+            <p class="detail-sub">2026</p>
+          </article>
+
+          <!-- Hora -->
+          <article class="detail-card">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Hora</h3>
+            <p class="detail-highlight">20:00 hrs</p>
+            <p class="detail-sub">8:00 de la noche</p>
+          </article>
+
+          <!-- Ubicación -->
+          <article class="detail-card detail-card-wide">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+            </div>
+            <h3>Ubicación</h3>
+            <p class="detail-highlight">Lugar de la Recepción</p>
+            <p class="detail-sub">Haz clic para ver la ruta exacta en Google Maps</p>
+            <a
+              href="https://maps.app.goo.gl/X68pip51d2XdukY67"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline-gold"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Ver Ubicación en Google Maps</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmación por WhatsApp -->
+    <section class="rsvp-section reveal" id="confirmar">
+      <div class="container">
+        <div class="rsvp-card">
+          <div class="corner-ornament top-left" aria-hidden="true"></div>
+          <div class="corner-ornament top-right" aria-hidden="true"></div>
+          <div class="corner-ornament bottom-left" aria-hidden="true"></div>
+          <div class="corner-ornament bottom-right" aria-hidden="true"></div>
+
+          <p class="section-kicker">Tu presencia es mi mejor regalo</p>
+          <h2 class="section-title">Confirmar Asistencia</h2>
+          <p class="rsvp-intro">
+            Por favor confirma tu asistencia enviando un mensaje por WhatsApp.
+          </p>
+
+          <form id="rsvp-form" class="rsvp-form">
+            <div class="form-group">
+              <label for="guest-name">Tu nombre o familia</label>
+              <input
+                type="text"
+                id="guest-name"
+                name="guestName"
+                placeholder="Ej. María Pérez"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="attendance">¿Podrás acompañarme?</label>
+                <select id="attendance" name="attendance">
+                  <option value="sí">¡Sí, ahí estaré!</option>
+                  <option value="no">No podré asistir</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="guests-count-group">
+                <label for="guests-count">Cantidad de personas</label>
+                <select id="guests-count" name="guestsCount">
+                  <option value="1">1 persona</option>
+                  <option value="2">2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                  <option value="5+">5 o más</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guest-message">Mensaje para Jusiane (opcional)</label>
+              <textarea
+                id="guest-message"
+                name="guestMessage"
+                rows="2"
+                placeholder="Escribe unas palabras de felicitación..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-whatsapp">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12.03 2a9.95 9.95 0 0 0-8.6 14.95L2 22l5.2-1.36A9.96 9.96 0 1 0 12.03 2zm5.8 14.12c-.24.68-1.4 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.95-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.25.59.84 2.04.91 2.19.07.15.12.33.02.52-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              <span>Confirmar por WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="invitation-footer">
+      <div class="container">
+        <p class="footer-script">¡Te espero para celebrar juntos!</p>
+        <p class="footer-name">Jusiane Ramos García · 19 de Diciembre · 20:00 hrs</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
