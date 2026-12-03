@@ -3,25 +3,27 @@
   const EVENT_DATE = new Date('2026-12-19T20:00:00-04:00');
 
   // =========================================================
-  // Portada de entrada y botón circular de música
+  // Portada dividida y reproductor de música
   // =========================================================
   const overlay = document.getElementById('envelope-overlay');
   const openBtn = document.getElementById('open-invitation-btn');
   const music = document.getElementById('bg-music');
   const musicToggle = document.getElementById('music-toggle');
+  const musicRestart = document.getElementById('music-restart');
+  const musicMute = document.getElementById('music-mute');
   const iconPlay = document.getElementById('icon-play');
   const iconPause = document.getElementById('icon-pause');
   const musicCaption = document.getElementById('music-caption');
+  const progressBar = document.getElementById('player-progress-bar');
 
   let isPlaying = false;
 
   function setMusicState(playing) {
     isPlaying = playing;
-    musicToggle?.classList.toggle('is-playing', playing);
     iconPlay?.classList.toggle('hidden', playing);
     iconPause?.classList.toggle('hidden', !playing);
     if (musicCaption) {
-      musicCaption.textContent = playing ? 'Pausar canción' : 'Dale play a la canción';
+      musicCaption.textContent = playing ? 'Reproduciendo mi canción favorita' : 'Dale Play a mi canción favorita';
     }
   }
 
@@ -50,8 +52,29 @@
     }
   });
 
+  musicRestart?.addEventListener('click', () => {
+    if (!music) return;
+    music.currentTime = 0;
+    music
+      .play()
+      .then(() => setMusicState(true))
+      .catch(() => {});
+  });
+
+  musicMute?.addEventListener('click', () => {
+    if (!music) return;
+    music.muted = !music.muted;
+    musicMute.style.opacity = music.muted ? '0.45' : '1';
+  });
+
+  music?.addEventListener('timeupdate', () => {
+    if (!music.duration || !progressBar) return;
+    const pct = Math.min(100, (music.currentTime / music.duration) * 100);
+    progressBar.style.width = `${pct}%`;
+  });
+
   // =========================================================
-  // Cuenta regresiva ("Faltan")
+  // Cuenta regresiva
   // =========================================================
   const cdDays = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
@@ -164,7 +187,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealElements.forEach((el) => observer.observe(el));
   } else {
@@ -172,50 +195,71 @@
   }
 
   // =========================================================
-  // Destellos festivos dorados y pistacho
+  // Polvitos dorados flotando y titilando
   // =========================================================
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sparkleCanvas = document.getElementById('party-sparkles');
+  const dustCanvas = document.getElementById('gold-dust-canvas');
 
-  if (sparkleCanvas && !prefersReducedMotion) {
-    const ctx = sparkleCanvas.getContext('2d');
-    let w = (sparkleCanvas.width = window.innerWidth);
-    let h = (sparkleCanvas.height = window.innerHeight);
+  if (dustCanvas && !prefersReducedMotion) {
+    const ctx = dustCanvas.getContext('2d');
+    let width = (dustCanvas.width = window.innerWidth);
+    let height = (dustCanvas.height = window.innerHeight);
 
-    const sparkles = Array.from({ length: 34 }, (_, i) => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 1.4 + Math.random() * 2.8,
-      vy: 0.25 + Math.random() * 0.45,
-      vx: (Math.random() - 0.5) * 0.3,
-      alpha: 0.35 + Math.random() * 0.45,
-      isGold: i % 3 !== 0
+    const dustCount = 48;
+    const dustParticles = Array.from({ length: dustCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 0.9 + Math.random() * 2.2,
+      vy: 0.22 + Math.random() * 0.45,
+      vx: (Math.random() - 0.5) * 0.28,
+      baseAlpha: 0.35 + Math.random() * 0.5,
+      twinkleSpeed: 0.02 + Math.random() * 0.04,
+      phase: Math.random() * Math.PI * 2
     }));
 
     window.addEventListener('resize', () => {
-      w = sparkleCanvas.width = window.innerWidth;
-      h = sparkleCanvas.height = window.innerHeight;
+      width = dustCanvas.width = window.innerWidth;
+      height = dustCanvas.height = window.innerHeight;
     });
 
-    function animateSparkles() {
-      ctx.clearRect(0, 0, w, h);
-      for (const s of sparkles) {
-        s.y -= s.vy;
-        s.x += s.vx;
-        if (s.y < -10) {
-          s.y = h + 10;
-          s.x = Math.random() * w;
+    function animateGoldDust() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of dustParticles) {
+        p.y -= p.vy;
+        p.x += p.vx + Math.sin(p.phase * 0.5) * 0.12;
+        p.phase += p.twinkleSpeed;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
         }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        const alpha = p.baseAlpha * (0.55 + 0.45 * Math.sin(p.phase));
+
+        // Halo suave dorado
+        const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+        glow.addColorStop(0, `rgba(255, 232, 130, ${alpha})`);
+        glow.addColorStop(0.5, `rgba(216, 150, 0, ${alpha * 0.45})`);
+        glow.addColorStop(1, 'rgba(216, 150, 0, 0)');
+
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.isGold
-          ? `rgba(216, 172, 62, ${s.alpha})`
-          : `rgba(142, 200, 79, ${s.alpha * 0.8})`;
+        ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = glow;
+        ctx.fill();
+
+        // Núcleo brillante
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.75, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 248, 200, ${Math.min(1, alpha + 0.2)})`;
         ctx.fill();
       }
-      requestAnimationFrame(animateSparkles);
+
+      requestAnimationFrame(animateGoldDust);
     }
 
-    animateSparkles();
+    animateGoldDust();
   }
 })();

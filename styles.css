@@ -1,26 +1,25 @@
 /* =========================================================
-   Estilo inspirado en ejemplo.mp4
-   Paleta: Verde Pistacho, Dorado y Blanco
+   Diseño fiel al video ejemplo.mp4
+   Paleta: Verde Pistacho suave/bajo, Dorado Champán y Blanco
    ========================================================= */
 :root {
-  --pistachio-50: #f2f9e8;
-  --pistachio-100: #e2f2cb;
-  --pistachio-200: #c6e69c;
-  --pistachio-300: #a8d86e;
-  --pistachio-400: #8ec84f;
-  --pistachio-500: #72b238;
-  --pistachio-600: #558f26;
-  --pistachio-800: #2f5213;
+  --pistachio-50: #f4f7ef;
+  --pistachio-100: #e3ebda;
+  --pistachio-200: #ccd9bd;
+  --pistachio-300: #b2c49e;
+  --pistachio-400: #95aa7e;
+  --pistachio-500: #788e60;
+  --pistachio-700: #4c5d39;
 
-  --gold-light: #fae494;
-  --gold-main: #d8ac3e;
-  --gold-dark: #a67c1e;
-  --gold-gradient: linear-gradient(135deg, #f8df82 0%, #c99a2e 48%, #fbe89e 100%);
+  --gold-light: #ffe066;
+  --gold-main: #d89600;
+  --gold-dark: #9c6800;
+  --gold-gradient: linear-gradient(135deg, #ffe270 0%, #d89600 48%, #f7cb38 100%);
 
   --white: #ffffff;
-  --paper: #fcfef9;
-  --text-dark: #2c4217;
-  --text-muted: #506c33;
+  --paper: #fdfcf9;
+  --text-dark: #3b492b;
+  --text-muted: #657652;
 }
 
 *,
@@ -37,7 +36,7 @@ html {
 
 body {
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: linear-gradient(180deg, var(--pistachio-100) 0%, var(--pistachio-50) 50%, var(--pistachio-100) 100%);
+  background-color: var(--pistachio-100);
   color: var(--text-dark);
   line-height: 1.55;
   min-height: 100vh;
@@ -47,721 +46,844 @@ body {
   display: none !important;
 }
 
-/* =========================================================
-   Portada de entrada ("Abrir Invitación")
-   ========================================================= */
-.envelope-overlay {
+.gold-dust-canvas {
   position: fixed;
   inset: 0;
-  z-index: 70;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 85;
+}
+
+/* =========================================================
+   PORTADA DE ENTRADA DIVIDIDA (00:00 - 00:03 de ejemplo.mp4)
+   ========================================================= */
+.cover-split-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 20px;
-  background:
-    radial-gradient(circle at top, rgba(200, 162, 78, 0.2), transparent 55%),
-    linear-gradient(160deg, var(--pistachio-200) 0%, var(--pistachio-50) 50%, var(--pistachio-200) 100%);
+  background: var(--pistachio-100);
   transition: opacity 0.65s ease, visibility 0.65s ease;
 }
 
-.envelope-overlay.is-hidden {
+.cover-split-overlay.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.envelope-card {
+.cover-split-frame {
   position: relative;
   width: 100%;
-  max-width: 410px;
-  padding: 46px 28px;
-  text-align: center;
-  background: var(--paper);
-  border: 1.5px solid var(--gold-main);
-  outline: 1px solid var(--pistachio-300);
-  outline-offset: -9px;
-  border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(56, 73, 32, 0.22);
-}
-
-.env-corner {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-color: var(--gold-main);
-  border-style: solid;
-  pointer-events: none;
-}
-.env-tl { top: 15px; left: 15px; border-width: 1.5px 0 0 1.5px; }
-.env-tr { top: 15px; right: 15px; border-width: 1.5px 1.5px 0 0; }
-.env-bl { bottom: 15px; left: 15px; border-width: 0 0 1.5px 1.5px; }
-.env-br { bottom: 15px; right: 15px; border-width: 0 1.5px 1.5px 0; }
-
-.env-eyebrow {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  color: var(--pistachio-600);
-  margin-bottom: 18px;
-}
-
-.env-seal {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 16px;
-  font-size: 2.2rem;
-}
-
-.env-name {
-  font-family: 'Great Vibes', cursive;
-  font-size: 3.4rem;
-  font-weight: 400;
-  color: var(--pistachio-600);
-  line-height: 1.05;
-}
-
-.env-lastname {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--gold-dark);
-  margin-bottom: 8px;
-}
-
-.env-date {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--text-muted);
-  margin-bottom: 24px;
-}
-
-.btn-open-cover {
-  padding: 13px 30px;
-  font-size: 0.84rem;
-}
-
-.env-hint {
-  margin-top: 12px;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 0.92rem;
-  color: var(--pistachio-600);
-}
-
-/* =========================================================
-   Contenedor principal tipo tarjeta vertical
-   ========================================================= */
-.page-wrapper {
-  position: relative;
-  max-width: 520px;
-  margin: 0 auto;
-  min-height: 100vh;
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(circle at 50% 14%, rgba(168, 216, 110, 0.32) 0%, transparent 52%),
-    radial-gradient(circle at 85% 45%, rgba(248, 223, 130, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 20% 78%, rgba(168, 216, 110, 0.24) 0%, transparent 48%);
-  box-shadow: 0 20px 60px rgba(47, 82, 19, 0.16);
-  overflow: hidden;
-}
-
-.party-sparkles {
-  position: fixed;
-  inset: 0;
-  width: 100%;
+  max-width: 480px;
   height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.invitation-sheet {
-  position: relative;
-  z-index: 2;
-  padding: 46px 26px 42px;
-  text-align: center;
-}
-
-/* =========================================================
-   Ramos florales naturales en esquinas y bordes laterales
-   ========================================================= */
-.floral-corner {
-  position: absolute;
-  width: 205px;
-  height: 205px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.96;
-  filter: drop-shadow(0 4px 8px rgba(72, 108, 36, 0.14));
-}
-
-.floral-tl {
-  top: -12px;
-  left: -12px;
-}
-
-.floral-tr {
-  top: -12px;
-  right: -12px;
-  transform: scaleX(-1);
-}
-
-.floral-bl {
-  bottom: -12px;
-  left: -12px;
-  transform: scaleY(-1);
-}
-
-.floral-br {
-  bottom: -12px;
-  right: -12px;
-  transform: scale(-1, -1);
-}
-
-.floral-side {
-  position: absolute;
-  width: 78px;
-  height: 185px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.92;
-  filter: drop-shadow(0 3px 6px rgba(72, 108, 36, 0.12));
-}
-
-.floral-ml {
-  top: 42%;
-  left: -14px;
-}
-
-.floral-mr {
-  top: 42%;
-  right: -14px;
-  transform: scaleX(-1);
-}
-
-/* =========================================================
-   1. Título superior "MI GRADUACIÓN"
-   ========================================================= */
-.title-rule {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-
-.rule-line {
-  flex: 1;
-  max-width: 72px;
-  height: 1px;
-  background: var(--gold-main);
-  opacity: 0.7;
-}
-
-.main-kicker {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--pistachio-800);
-}
-
-/* =========================================================
-   2. Botón circular de música ("Dale play a la canción")
-   ========================================================= */
-.music-medallion-wrap {
-  margin-bottom: 18px;
-}
-
-.music-medallion {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  border: 2px solid var(--gold-main);
-  padding: 5px;
-  background: var(--gold-gradient);
-  box-shadow: 0 8px 22px rgba(189, 148, 57, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.55);
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.music-medallion:hover {
-  transform: scale(1.06);
-  box-shadow: 0 12px 26px rgba(189, 148, 57, 0.45);
-}
-
-.music-medallion.is-playing {
-  animation: pulse-ring 2s infinite;
-}
-
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(149, 181, 102, 0.55); }
-  70% { box-shadow: 0 0 0 14px rgba(149, 181, 102, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(149, 181, 102, 0); }
-}
-
-.medallion-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: linear-gradient(145deg, var(--pistachio-300), var(--pistachio-500));
-  color: var(--white);
   display: grid;
-  place-items: center;
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(47, 64, 30, 0.25);
 }
 
-.music-caption {
-  margin-top: 8px;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--pistachio-600);
-}
-
-/* =========================================================
-   3. Birrete y Nombre
-   ========================================================= */
-.hero-cap {
-  margin: 4px auto 4px;
+.cover-left {
+  background:
+    radial-gradient(circle at 25% 22%, rgba(255, 255, 255, 0.45) 0%, transparent 55%),
+    linear-gradient(180deg, #b8c8a4 0%, #d3dec5 48%, #a9bc93 100%);
   display: flex;
-  justify-content: center;
-  animation: float-cap 3.6s ease-in-out infinite;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 56px 14px 48px;
+  text-align: center;
+  border-right: 2px solid rgba(255, 255, 255, 0.6);
 }
 
-@keyframes float-cap {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
+.cover-top-block,
+.cover-bottom-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.grad-first-name {
+.cover-cap-img {
+  width: 118px;
+  height: auto;
+  filter:
+    drop-shadow(0 0 5px rgba(255, 240, 165, 0.95))
+    drop-shadow(0 0 14px rgba(216, 150, 0, 0.75))
+    saturate(1.15);
+}
+
+.cover-cap-mini {
+  width: 72px;
+  height: auto;
+  filter:
+    drop-shadow(0 0 4px rgba(255, 240, 165, 0.92))
+    drop-shadow(0 0 12px rgba(216, 150, 0, 0.7))
+    saturate(1.15);
+}
+
+.cover-script-title {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(3.5rem, 12vw, 4.4rem);
-  font-weight: 400;
-  color: var(--pistachio-600);
-  text-shadow: 0 3px 12px rgba(142, 200, 79, 0.2);
-  line-height: 1.02;
+  font-size: 2.05rem;
+  color: var(--gold-dark);
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.7);
+  line-height: 1.05;
+  margin-top: 6px;
+}
+
+.cover-promo-sub {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--white);
+  margin-top: 4px;
+  text-shadow: 0 1px 4px rgba(59, 73, 43, 0.35);
+}
+
+.cover-name-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.55rem;
+  color: var(--gold-dark);
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.75);
+  line-height: 1.1;
   margin-top: 4px;
 }
 
-.grad-last-name {
+.cover-year {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--gold-dark);
+  color: var(--white);
+  letter-spacing: 0.14em;
   margin-top: 2px;
 }
 
-.promo-pill {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 6px 18px;
-  border-radius: 999px;
-  background: var(--gold-gradient);
-  color: var(--white);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  box-shadow: 0 6px 18px rgba(201, 154, 46, 0.32);
+.cover-right {
+  position: relative;
+  overflow: hidden;
+  background: var(--pistachio-200);
+}
+
+.cover-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* Sello dorado central */
+.cover-seal-btn {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140px;
+  height: 140px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+
+.seal-curved-text {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+
+.cover-wax-img {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 10px 24px rgba(105, 68, 0, 0.52));
+  animation: wax-pulse 2s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+.cover-seal-btn:hover .cover-wax-img {
+  transform: scale(1.06);
+}
+
+@keyframes wax-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 10px 22px rgba(105, 68, 0, 0.48)); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 12px 28px rgba(216, 150, 0, 0.72)); }
 }
 
 /* =========================================================
-   4. Fotografía de Jusiane
+   LIENZO PRINCIPAL MÓVIL
    ========================================================= */
-.photo-section {
-  margin: 24px auto 28px;
-  max-width: 290px;
+.mobile-canvas {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--paper);
+  box-shadow: 0 20px 60px rgba(76, 93, 57, 0.14);
+  overflow: hidden;
 }
 
-.photo-card {
-  padding: 8px;
-  background: var(--white);
-  border: 2px solid var(--gold-main);
-  border-radius: 150px 150px 20px 20px;
-  box-shadow: 0 14px 32px rgba(97, 126, 57, 0.16);
+/* Ramos florales compartidos */
+.floral-tl,
+.floral-tr,
+.floral-bl,
+.floral-br {
+  position: absolute;
+  width: 175px;
+  height: 175px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.92;
 }
 
-.graduate-photo {
+.floral-tl { top: -10px; left: -10px; }
+.floral-tr { top: -10px; right: -10px; transform: scaleX(-1); }
+.floral-bl { bottom: -10px; left: -10px; transform: scaleY(-1); }
+.floral-br { bottom: -10px; right: -10px; transform: scale(-1, -1); }
+
+/* =========================================================
+   SECCIÓN 1: Encabezado floral + Reproductor + Cuenta Regresiva
+   ========================================================= */
+.sec-hero {
+  position: relative;
+  padding: 58px 24px 0;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(227, 235, 218, 0.55) 0%, transparent 65%),
+    var(--white);
+  text-align: center;
+  overflow: hidden;
+}
+
+.sec-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-script-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.85rem;
+  font-weight: 400;
+  color: var(--gold-dark);
+  line-height: 1.05;
+}
+
+.hero-toga-img {
+  display: block;
+  width: 190px;
+  height: auto;
+  margin: -18px auto -12px;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 232, 130, 0.95))
+    drop-shadow(0 0 18px rgba(216, 150, 0, 0.7))
+    saturate(1.18);
+}
+
+.hero-fullname {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.48rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold-dark);
+  line-height: 1.2;
+}
+
+.hero-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pistachio-500);
+  margin: 4px 0 18px;
+}
+
+/* Reproductor estilo ejemplo.mp4 */
+.player-label {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.6rem;
+  color: var(--gold-dark);
+  margin-bottom: 10px;
+}
+
+.player-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  max-width: 270px;
+  margin: 0 auto 12px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--gold-main);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.player-side-btn {
+  border: none;
+  background: transparent;
+  color: var(--gold-main);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+
+.player-main-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--gold-gradient);
+  color: var(--white);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 14px rgba(154, 119, 36, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.player-main-btn:hover {
+  transform: scale(1.07);
+}
+
+.player-progress-track {
+  max-width: 250px;
+  height: 3px;
+  margin: 0 auto 24px;
+  background: var(--pistachio-100);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.player-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--gold-main);
+  transition: width 0.4s linear;
+}
+
+/* SAVE THE DATE + Cuenta regresiva con dos puntos */
+.save-date-kicker {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--pistachio-700);
+  margin-bottom: 10px;
+}
+
+.save-date-the {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.35rem;
+  letter-spacing: 0;
+  color: var(--gold-dark);
+  text-transform: lowercase;
+}
+
+.countdown-inline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+}
+
+.cd-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--pistachio-700);
+}
+
+.cd-tag {
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.cd-colon {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-main);
+}
+
+.countdown-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--pistachio-500);
+  min-height: 18px;
+}
+
+.bottom-floral-bar {
+  position: relative;
+  height: 76px;
+  margin-top: 4px;
+}
+
+.floral-bl-small,
+.floral-br-small {
+  position: absolute;
+  bottom: -14px;
+  width: 145px;
+  height: 145px;
+  opacity: 0.9;
+}
+
+.floral-bl-small { left: -12px; transform: scaleY(-1); }
+.floral-br-small { right: -12px; transform: scale(-1, -1); }
+
+/* =========================================================
+   SECCIÓN 2: Foto principal con texto superpuesto
+   ========================================================= */
+.sec-photo-banner {
+  position: relative;
+  background: var(--pistachio-200);
+}
+
+.banner-photo {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center top;
-  border-radius: 142px 142px 14px 14px;
 }
 
-/* =========================================================
-   5. Tarjeta de mensaje con sello de cera dorado
-   ========================================================= */
-.message-section {
-  margin: 12px 0 34px;
-}
-
-.message-card {
-  position: relative;
-  background: var(--white);
-  border: 1.5px solid var(--pistachio-300);
-  outline: 1px solid rgba(200, 162, 78, 0.55);
-  outline-offset: -7px;
-  border-radius: 6px;
-  padding: 26px 24px 36px;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 1.1rem;
-  line-height: 1.55;
-  color: var(--text-dark);
-  box-shadow: 0 10px 26px rgba(97, 126, 57, 0.08);
-}
-
-.message-card p + p {
-  margin-top: 12px;
-}
-
-.wax-seal {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--gold-gradient);
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 6px 14px rgba(156, 121, 44, 0.35), inset 0 0 0 3px rgba(156, 121, 44, 0.25);
-  display: grid;
-  place-items: center;
-  color: var(--white);
-  font-family: 'Great Vibes', cursive;
-  font-size: 1.5rem;
-}
-
-.seal-bottom {
+.banner-overlay {
   position: absolute;
-  left: 50%;
-  bottom: -23px;
-  transform: translateX(-50%);
-}
-
-/* =========================================================
-   Separador de birretes
-   ========================================================= */
-.caps-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 34px 0 22px;
-}
-
-.divider-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
-}
-
-/* =========================================================
-   Encabezados script compartidos
-   ========================================================= */
-.script-heading {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2.65rem;
-  font-weight: 400;
-  color: var(--pistachio-600);
-  line-height: 1.1;
-  margin-bottom: 16px;
-}
-
-/* =========================================================
-   6. Cuenta regresiva ("Faltan")
-   ========================================================= */
-.countdown-section {
-  margin-bottom: 36px;
-}
-
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.cd-box {
-  background: linear-gradient(160deg, var(--pistachio-400) 0%, var(--pistachio-500) 100%);
-  border: 1.5px solid var(--gold-light);
-  border-radius: 10px;
-  padding: 14px 6px 12px;
+  inset: auto 0 6px 0;
+  padding: 58px 20px 22px;
+  background: linear-gradient(180deg, transparent 0%, rgba(44, 57, 30, 0.78) 65%, rgba(35, 46, 24, 0.9) 100%);
+  text-align: center;
   color: var(--white);
-  box-shadow: 0 10px 20px rgba(97, 126, 57, 0.22);
 }
 
-.cd-num {
-  display: block;
+.banner-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1;
-  margin-bottom: 4px;
-}
-
-.cd-lbl {
-  display: block;
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-}
-
-.countdown-status {
-  margin-top: 10px;
-  font-size: 0.86rem;
-  color: var(--pistachio-600);
-  font-weight: 600;
-}
-
-/* =========================================================
-   7. "SEPARA esta FECHA" + tarjeta inclinada 19 / 12 / 26
-   ========================================================= */
-.save-date-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  margin: 34px 0 40px;
-}
-
-.save-date-text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1.05;
-}
-
-.sd-bold {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--pistachio-600);
 }
 
-.sd-script {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2.3rem;
-  color: var(--gold-dark);
-  margin: -2px 0;
+.banner-date {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gold-light);
+  margin-top: 2px;
 }
 
-.date-ticket-wrap {
-  padding: 6px;
+.banner-hour {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  opacity: 0.92;
+  margin-top: 2px;
 }
 
-.date-ticket {
-  position: relative;
-  width: 122px;
-  padding: 10px;
-  background: linear-gradient(155deg, var(--pistachio-400) 0%, var(--pistachio-600) 100%);
-  border-radius: 12px;
-  transform: rotate(-6deg);
-  box-shadow: 0 14px 28px rgba(97, 126, 57, 0.26);
-}
-
-.date-ticket-inner {
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  border-radius: 8px;
-  padding: 12px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  color: var(--white);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.02;
-}
-
-.seal-ticket {
-  position: absolute;
-  top: -12px;
-  right: -12px;
-  width: 38px;
-  height: 38px;
-  font-size: 1rem;
-  font-family: sans-serif;
+.gold-strip {
+  height: 6px;
+  background: var(--gold-gradient);
 }
 
 /* =========================================================
-   8. Sección "Celebración" (Ticket con Hora y Lugar)
+   SECCIÓN 3: Mensaje + Nombre + "¿Cuándo y Dónde?"
    ========================================================= */
-.celebration-section {
-  margin-bottom: 36px;
-}
-
-.ticket-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  background: var(--white);
-  border: 1.5px solid var(--gold-main);
-  border-radius: 14px;
-  padding: 22px 20px;
-  box-shadow: 0 12px 28px rgba(97, 126, 57, 0.1);
-}
-
-.ticket-info {
-  flex: 1;
+.sec-details {
+  position: relative;
+  padding: 54px 26px 64px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(201, 162, 70, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(182, 200, 160, 0.22) 0%, transparent 50%),
+    var(--paper);
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  overflow: hidden;
 }
 
-.ticket-block {
+.sec-details-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.details-quote {
+  max-width: 340px;
+  margin: 0 auto 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+}
+
+.details-toga-img {
+  display: block;
+  width: 155px;
+  height: auto;
+  margin: -14px auto -14px;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 232, 130, 0.95))
+    drop-shadow(0 0 16px rgba(216, 150, 0, 0.7))
+    saturate(1.18);
+}
+
+.toast-copa-img {
+  display: block;
+  width: 102px;
+  height: auto;
+  margin: 0 auto 2px;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 232, 130, 0.95))
+    drop-shadow(0 0 16px rgba(216, 150, 0, 0.7))
+    saturate(1.18);
+}
+
+.location-toga-img {
+  display: block;
+  width: 98px;
+  height: auto;
+  margin: -10px auto -12px;
+  filter:
+    drop-shadow(0 0 5px rgba(255, 232, 130, 0.95))
+    drop-shadow(0 0 14px rgba(216, 150, 0, 0.68))
+    saturate(1.18);
+}
+
+.details-script-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.35rem;
+  font-weight: 400;
+  color: var(--gold-dark);
+  line-height: 1.1;
+}
+
+.details-subtitle {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--pistachio-700);
+  margin-top: 4px;
+}
+
+.when-where-divider {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 12px;
+  margin: 26px auto 16px;
+  max-width: 320px;
 }
 
-.ticket-label {
+.when-where-divider::before,
+.when-where-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-main);
+  opacity: 0.75;
+}
+
+.when-where-divider span {
   font-family: 'Great Vibes', cursive;
   font-size: 1.7rem;
   color: var(--gold-dark);
-  line-height: 1;
 }
 
-.ticket-value {
-  font-size: 0.95rem;
+.toast-glasses {
+  margin-bottom: 4px;
+}
+
+.date-circle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.dc-side {
+  min-width: 92px;
+  padding: 6px 0;
+  border-top: 1px solid var(--gold-main);
+  border-bottom: 1px solid var(--gold-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--pistachio-700);
+}
+
+.dc-circle {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 1.8px solid var(--gold-main);
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--pistachio-800);
+  color: var(--gold-dark);
+  box-shadow: 0 6px 16px rgba(154, 119, 36, 0.15);
 }
 
-.btn-pistachio-pill {
-  position: relative;
-  overflow: hidden;
+.dc-month {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--pistachio-700);
+  margin-bottom: 18px;
+}
+
+.location-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-location-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 20px;
-  border: 1.5px solid var(--gold-light);
+  padding: 11px 26px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--pistachio-400) 0%, var(--pistachio-600) 100%);
-  color: var(--white);
+  border: 1.5px solid var(--gold-main);
+  background: var(--pistachio-200);
+  color: var(--pistachio-700);
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(85, 143, 38, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 18px rgba(120, 142, 96, 0.2);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.btn-pistachio-pill::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-20deg);
-  animation: btn-shine 3.6s infinite;
-}
-
-@keyframes btn-shine {
-  0%, 60% { left: -120%; }
-  100% { left: 160%; }
-}
-
-.btn-pistachio-pill:hover {
+.btn-location-pill:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(97, 126, 57, 0.34);
-}
-
-.ticket-art {
-  flex-shrink: 0;
+  background: var(--pistachio-300);
 }
 
 /* =========================================================
-   9. Sección "Asistencia"
+   SECCIÓN 4: Confirmar Asistencia sobre foto de Jusiane
    ========================================================= */
-.attendance-section {
-  margin-bottom: 24px;
+.sec-rsvp-photo {
+  position: relative;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.attendance-text {
-  max-width: 340px;
-  margin: -6px auto 18px;
+.rsvp-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.rsvp-photo-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 410px;
+  padding: 46px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(84, 102, 62, 0.52) 0%, rgba(58, 73, 41, 0.78) 100%);
+  color: var(--white);
+}
+
+.rsvp-script-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.75rem;
+  font-weight: 400;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  margin-bottom: 12px;
+}
+
+.rsvp-photo-text {
+  max-width: 330px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin-bottom: 24px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.btn-confirm-outline {
+  padding: 13px 38px;
+  border-radius: 4px;
+  border: 1.8px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(4px);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-confirm-outline:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   SECCIÓN 5: Foto grupal entre dos hojas arrancadas + cierre
+   ========================================================= */
+.sec-group {
+  background: var(--paper);
+}
+
+.group-torn-stage {
+  position: relative;
+  background: var(--pistachio-100);
+  overflow: hidden;
+}
+
+.torn-edge {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.torn-top {
+  top: -1px;
+  filter: drop-shadow(0 4px 6px rgba(47, 64, 30, 0.28));
+}
+
+.torn-bottom {
+  bottom: -1px;
+  filter: drop-shadow(0 -4px 6px rgba(47, 64, 30, 0.28));
+}
+
+.group-photo-wrap {
+  width: 100%;
+  background: var(--pistachio-100);
+}
+
+.group-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  filter: contrast(1.03) saturate(1.04);
+}
+
+.group-closing {
+  position: relative;
+  padding: 36px 24px 72px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.closing-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.closing-lead {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 1.08rem;
+  font-size: 1.15rem;
+  color: var(--text-dark);
+}
+
+.closing-promo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--pistachio-700);
+  margin: 6px 0;
+}
+
+.closing-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.02rem;
   color: var(--text-muted);
+  margin-bottom: 10px;
 }
 
-.btn-confirm-lg {
-  padding: 13px 28px;
-  font-size: 0.85rem;
-}
-
-.sheet-footer {
-  margin-top: 26px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(200, 162, 78, 0.3);
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  color: var(--pistachio-600);
+.closing-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  color: var(--gold-dark);
 }
 
 /* =========================================================
-   Modal de confirmación por WhatsApp
+   Modal WhatsApp (sin número visible)
    ========================================================= */
 .rsvp-modal {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 90;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(34, 45, 20, 0.52);
+  background: rgba(38, 49, 25, 0.56);
   backdrop-filter: blur(4px);
 }
 
 .rsvp-modal-card {
   position: relative;
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
   background: var(--white);
   border: 2px solid var(--gold-main);
-  border-radius: 18px;
-  padding: 30px 24px;
-  box-shadow: 0 24px 54px rgba(34, 45, 20, 0.3);
+  border-radius: 16px;
+  padding: 28px 22px;
+  box-shadow: 0 24px 54px rgba(38, 49, 25, 0.32);
 }
 
 .modal-close {
   position: absolute;
-  top: 12px;
+  top: 10px;
   right: 14px;
   border: none;
   background: transparent;
   font-size: 1.7rem;
-  line-height: 1;
-  color: var(--pistachio-600);
+  color: var(--pistachio-500);
   cursor: pointer;
 }
 
-.modal-heading {
+.modal-script-title {
   text-align: center;
-  font-size: 2.2rem;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  font-weight: 400;
+  color: var(--gold-dark);
   margin-bottom: 14px;
 }
 
 .rsvp-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
 .form-row {
@@ -779,7 +901,7 @@ body {
 .form-group label {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--pistachio-800);
+  color: var(--pistachio-700);
 }
 
 .form-group input,
@@ -787,8 +909,8 @@ body {
 .form-group textarea {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--pistachio-300);
+  border-radius: 8px;
+  border: 1px solid var(--pistachio-200);
   background: var(--paper);
   font-family: inherit;
   font-size: 0.9rem;
@@ -802,13 +924,18 @@ body {
   border-color: var(--gold-main);
 }
 
+.btn-submit-wa {
+  width: 100%;
+  margin-top: 4px;
+}
+
 /* =========================================================
-   Animación suave
+   Animación suave de entrada
    ========================================================= */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .reveal.is-visible {
@@ -816,16 +943,10 @@ body {
   transform: translateY(0);
 }
 
-@media (max-width: 440px) {
-  .floral-corner {
-    width: 135px;
-    height: 135px;
-  }
-  .ticket-card {
-    flex-direction: column;
-  }
-  .save-date-section {
-    gap: 18px;
+@media (max-width: 390px) {
+  .dc-side {
+    min-width: 74px;
+    font-size: 0.7rem;
   }
   .form-row {
     grid-template-columns: 1fr;
